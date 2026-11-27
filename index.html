@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>School AI & Study Hub</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>School AI & Study Hub</h1>
+      <p class="subtitle">Notes, Teachers, AI Assistant & Student Community</p>
+    </div>
+    <div class="auth-actions">
+      <a id="adminLink" href="./admin.html" class="btn btn-warning hidden">Admin Panel</a>
+      <button id="loginBtn" class="btn btn-primary">Sign in with Google</button>
+      <button id="logoutBtn" class="btn btn-secondary hidden">Logout</button>
+    </div>
+  </header>
+
+  <!-- Logged-in user status bar -->
+  <section id="userBanner" class="card hidden">
+    <div class="user-row">
+      <span id="userInfoText">Logged in</span>
+      <button id="editProfileBtn" class="btn btn-small">Edit Class / Roll No</button>
+    </div>
+  </section>
+
+  <!-- First-time / Edit Class & Roll Number form -->
+  <section id="profileModal" class="card highlight-card hidden">
+    <h2>Complete Your Student Profile</h2>
+    <p class="muted">Upload aur comment karne ke liye apna Naam, Class aur Roll Number save karein.</p>
+    <form id="profileForm" class="stack-form">
+      <input type="text" id="fullNameInput" placeholder="Poora Naam (Full Name)" required />
+      <div class="two-col">
+        <input type="text" id="classInput" placeholder="Class (e.g. 8th A)" required />
+        <input type="text" id="rollInput" placeholder="Roll Number (e.g. 24)" required />
+      </div>
+      <button type="submit" class="btn btn-primary">Save Profile</button>
+    </form>
+  </section>
+
+  <main class="grid-layout">
+    <!-- Left / Top Column: School Info & Notes -->
+    <section class="card">
+      <h2>School Info, Teachers & Official Notes</h2>
+      <div id="schoolDataList" class="list-box">
+        <p class="muted">Loading school information...</p>
+      </div>
+    </section>
+
+    <!-- Right / Bottom Column: 24/7 AI Assistant -->
+    <section class="card">
+      <h2>School AI Assistant</h2>
+      <div id="chatBox" class="chat-box">
+        <div class="msg bot">Namaste! School timings, rules, teachers ya notes ke baare mein poochiye.</div>
+      </div>
+      <form id="chatForm" class="chat-form">
+        <input
+          type="text"
+          id="questionInput"
+          placeholder="Apna sawaal yahan likhein..."
+          maxlength="600"
+          required
+        />
+        <button type="submit" id="askBtn" class="btn btn-primary">Ask</button>
+      </form>
+    </section>
+
+    <!-- Student Notes / Resource Upload Section -->
+    <section class="card">
+      <h2>Student Study Uploads</h2>
+      <div id="uploadLockMsg" class="notice-box">
+        Notes ya study link share karne ke liye pehle Google se login karke Class aur Roll Number save karein.
+      </div>
+      <form id="uploadForm" class="stack-form hidden">
+        <input type="text" id="uploadTitle" placeholder="Note / Topic Title" required />
+        <input type="url" id="uploadUrl" placeholder="Google Drive / PDF / Image Link (https://...)" required />
+        <textarea id="uploadDesc" rows="2" placeholder="Chhota description (optional)"></textarea>
+        <button type="submit" class="btn btn-primary">Submit for Admin Approval</button>
+      </form>
+      <hr />
+      <h3>Approved Student Uploads</h3>
+      <div id="approvedUploadsList" class="list-box">
+        <p class="muted">Loading approved uploads...</p>
+      </div>
+    </section>
+
+    <!-- Student Discussion / Comments Section -->
+    <section class="card">
+      <h2>Student Comments & Discussion</h2>
+      <div id="commentLockMsg" class="notice-box">
+        Comment karne ke liye Google se login karke apna Class aur Roll Number bharein.
+      </div>
+      <form id="commentForm" class="stack-form hidden">
+        <textarea id="commentInput" rows="2" placeholder="Apna comment ya doubt likhein..." required></textarea>
+        <button type="submit" class="btn btn-primary">Post Comment</button>
+      </form>
+      <hr />
+      <div id="commentsList" class="list-box">
+        <p class="muted">Loading comments...</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
